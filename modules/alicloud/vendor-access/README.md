@@ -46,7 +46,7 @@ Both roles share the same non-RAM permissions (ECS, VPC, ACK, SLB, AliDNS, OSS).
 
 | Role | RAM permissions |
 | ---- | --------------- |
-| `streamnative-bootstrap` | `ram:Get*`/`ram:List*` on `*`; service-linked role create/delete; create/delete users, manage access keys and attach/detach policies **only** on `user/alidns-webhook-*` and `user/external-dns-*`, and only the system policy `AliyunDNSFullAccess` |
+| `streamnative-bootstrap` | `ram:Get*`/`ram:List*` on `*`; service-linked role create/delete; create/delete users, manage access keys and attach/detach policies **only** on `user/alidns-webhook-*` and `user/external-dns-*`; create/update/delete roles and attach/detach policies **only** on `role/alidns-webhook-*` and `role/external-dns-*`; only the system policy `AliyunDNSFullAccess` can be attached |
 | `streamnative-support` | Read-only (`Describe*`/`Get*`/`List*`) across ECS, VPC, ACK, SLB, DNS, OSS (bucket level) and RAM; no write actions |
 
 # Terraform Docs
