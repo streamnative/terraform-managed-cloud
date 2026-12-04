@@ -10,6 +10,13 @@ locals {
     "acs:ram:*:${local.account_id}:user/external-dns-*",
   ]
 
+  # RAM roles for the same DNS integrations when they use workload identity
+  # (RRSA) instead of a static access key.
+  dns_role_arns = [
+    "acs:ram:*:${local.account_id}:role/alidns-webhook-*",
+    "acs:ram:*:${local.account_id}:role/external-dns-*",
+  ]
+
   bootstrap_ram_statements = [
     {
       # Read access is needed to verify the Aliyun-managed system roles and policy attachments.
@@ -32,9 +39,20 @@ locals {
       Resource = local.dns_user_arns
     },
     {
-      # AttachPolicyToUser also evaluates the policy resource; only the DNS system policy.
-      Effect   = "Allow"
-      Action   = ["ram:AttachPolicyToUser", "ram:DetachPolicyFromUser"]
+      Effect = "Allow"
+      Action = [
+        "ram:CreateRole", "ram:UpdateRole", "ram:DeleteRole",
+        "ram:AttachPolicyToRole", "ram:DetachPolicyFromRole",
+      ]
+      Resource = local.dns_role_arns
+    },
+    {
+      # Attach/Detach also evaluate the policy resource; only the DNS system policy.
+      Effect = "Allow"
+      Action = [
+        "ram:AttachPolicyToUser", "ram:DetachPolicyFromUser",
+        "ram:AttachPolicyToRole", "ram:DetachPolicyFromRole",
+      ]
       Resource = ["acs:ram:*:system:policy/AliyunDNSFullAccess"]
     },
   ]

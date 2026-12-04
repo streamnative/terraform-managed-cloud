@@ -46,7 +46,7 @@ The two roles have different permission sets. `streamnative-bootstrap` has the b
 
 | Role | Permissions |
 | ---- | ----------- |
-| `streamnative-bootstrap` | Base write permissions on ECS, VPC, ACK, SLB, AliDNS and OSS; `ram:Get*`/`ram:List*` on `*`; service-linked role create/delete; create/delete users, manage access keys and attach/detach policies **only** on `user/alidns-webhook-*` and `user/external-dns-*`, and only the system policy `AliyunDNSFullAccess` |
+| `streamnative-bootstrap` | Base write permissions on ECS, VPC, ACK, SLB, AliDNS and OSS; `ram:Get*`/`ram:List*` on `*`; service-linked role create/delete; create/delete users, manage access keys and attach/detach policies **only** on `user/alidns-webhook-*` and `user/external-dns-*`; create/update/delete roles and attach/detach policies **only** on `role/alidns-webhook-*` and `role/external-dns-*`; only the system policy `AliyunDNSFullAccess` can be attached |
 | `streamnative-support` | Read-only (`Describe*`/`Get*`/`List*`) across ECS, VPC, ACK, SLB, DNS, OSS (bucket level) and RAM; no write actions, and `cs:DescribeClusterAttachScripts` is denied |
 
 # Terraform Docs
