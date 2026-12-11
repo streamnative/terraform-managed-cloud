@@ -40,6 +40,15 @@ terraform import module.vendor_access.alicloud_ram_role_policy_attachment.cloud_
 terraform import module.vendor_access.alicloud_ram_role_policy_attachment.support_access role:streamnative-support:Custom:streamnative-support
 ```
 
+## Permissions model
+
+The two roles have different permission sets. `streamnative-bootstrap` has the base write permissions (ECS, VPC, ACK, SLB, AliDNS, OSS) plus narrow RAM permissions. `streamnative-support` has a separate read-only subset of the same services and `cs:DescribeClusterAttachScripts` is explicitly denied (it generates a node-attachment token):
+
+| Role | Permissions |
+| ---- | ----------- |
+| `streamnative-bootstrap` | Base write permissions on ECS, VPC, ACK, SLB, AliDNS and OSS; `ram:Get*`/`ram:List*` on `*`; service-linked role create/delete; create/delete users, manage access keys and attach/detach policies **only** on `user/alidns-webhook-*` and `user/external-dns-*`, and only the system policy `AliyunDNSFullAccess` |
+| `streamnative-support` | Read-only (`Describe*`/`Get*`/`List*`) across ECS, VPC, ACK, SLB, DNS, OSS (bucket level) and RAM; no write actions, and `cs:DescribeClusterAttachScripts` is denied |
+
 # Terraform Docs
 
 ## Requirements
