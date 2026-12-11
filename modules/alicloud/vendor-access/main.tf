@@ -91,9 +91,20 @@ locals {
     },
   ]
 
+  # cs:Describe* also matches cs:DescribeClusterAttachScripts, which Alibaba
+  # documents as an update action: it generates a node-attachment script and
+  # token. Deny it so support stays strictly read-only.
+  support_deny_statements = [
+    {
+      Effect   = "Deny"
+      Action   = ["cs:DescribeClusterAttachScripts"]
+      Resource = ["*"]
+    },
+  ]
+
   support_policy_document = jsonencode({
     Version   = "1"
-    Statement = concat(local.readonly_statements, local.deny_statements)
+    Statement = concat(local.readonly_statements, local.support_deny_statements, local.deny_statements)
   })
 }
 
