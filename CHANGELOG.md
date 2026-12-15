@@ -1,5 +1,7 @@
 # Changelog
 
+Releases after 3.26.0 are the repository's `vX.Y.Z` tags; each tag's message lists its changes.
+
 ## [3.26.0](https://github.com/streamnative/terraform-managed-cloud/compare/v3.25.2...v3.26.0) (2026-10-26)
 
 
