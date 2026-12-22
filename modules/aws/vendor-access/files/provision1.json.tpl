@@ -32,6 +32,21 @@
       }
     },
     {
+      "Sid": "NetworkAclEntries",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateNetworkAclEntry",
+        "ec2:DeleteNetworkAclEntry",
+        "ec2:ReplaceNetworkAclEntry"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ArnLike": {
+          "ec2:Vpc": ${vpc_ids}
+        }
+      }
+    },
+    {
       "Sid": "ReqResrcTag",
       "Effect": "Allow",
       "Action": [

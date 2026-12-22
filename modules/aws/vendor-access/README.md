@@ -35,6 +35,7 @@ This module creates the following resources within your AWS account:
   - Have the ability to create, delete, manage, and read (within the limits of the permission boundary) EC2, EKS, IAM, DynamoDB, Route53, S3, RDS, and KMS resources
   - Cannot create or modify IAM policies (but are allowed to work with IAM policies specified by this module)
   - Can only work with resources that have specific tags associated or certain expected patterns in the resource's friendly name.
+  - Can add, change, and remove network ACL rules in the allowed VPCs (`vpc_allowed_ids`). StreamNative uses this to block source IP addresses on request, for example during a security incident. Network ACLs, including the default network ACL of a VPC, carry no tags, so tag conditions cannot scope these actions.
 
 - `policy/StreamNativeCloudRuntimePolicy` & `policy/StreamNativeCloudLbPolicy`: These policies are needed by add-ons running within EKS that require an [IRSA](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) for interacting with AWS services. The EKS add-ons we install include:
   - [aws-ebs-csi-driver](https://github.com/kubernetes-sigs/aws-ebs-csi-driver): Manages the lifecycle of EBS volumes used by Apache Pulsar running within EKS
